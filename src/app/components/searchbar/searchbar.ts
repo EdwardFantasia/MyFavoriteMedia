@@ -7,12 +7,13 @@ import { SearchbarData } from "../../interfaces/interfaces";
 import { Searchables } from "../../injectables/globals_injectable";
 import { filter } from 'rxjs/operators';
 import { ActivatedRouteSnapshot } from "@angular/router";
+import { decodeJwt, decodeProtectedHeader } from "jose";
 
 @Component({
     imports: [Toggle],
     selector: 'Searchbar',
     template: `
-        <div>
+        <div id = "container">
             <div [style.display] = "showSearch() ? 'block' : 'none'">
                 <div>
                     <input type = "text" #searchInput />
@@ -27,7 +28,7 @@ import { ActivatedRouteSnapshot } from "@angular/router";
                     </Toggle>
                 }
             </div>
-            <img id="usr-pfp" [src]="globalsInjectable.pfpLink()" alt="User Profile Picture">
+            <a class = "clickable" (click) = "onPfpClick()"><img id="usr-pfp" [src]="globalsInjectable.pfpLink()" alt="User Profile Picture"></a>
             <button (click) = "toggleSearch()" class = "clickable" id = "toggleSearch">
                 {{showSearch() ? 'Hide Searchbar' : 'Show Searchbar'}}
             </button>
@@ -73,18 +74,18 @@ export class Searchbar{
             this.searchBitString += (this.initialStates[this.globalsInjectable.searchablesList[i]].initialState ? '1' : '0')
         }
     }
-    search(query: string){
+    protected search(query: string){
         const searchNum = parseInt(this.searchBitString, 2)
         if(searchNum != 0 && query != ""){
             this.router.navigate([`results/${searchNum}/${query}`])
         }
     }
 
-    toggleSearch(){
+    protected toggleSearch(){
         this.showSearch.update(showSearchVal => !showSearchVal)
     }
 
-    handleToggleChange(toggleObj: ToggleReturn){
+    protected handleToggleChange(toggleObj: ToggleReturn){
         console.log("toggleObj: ", toggleObj)
         console.log("searchBitString: ", this.searchBitString)
         const index = Searchables[toggleObj.toggleId as keyof typeof Searchables]
@@ -98,7 +99,7 @@ export class Searchbar{
         console.log("new bitstring: ", this.searchBitString)
     }
 
-    ngOnInit() { //ngOnInit runs after full process of: components are destroyed and taken out of DOM memory and Angular rebuilds new components and inserts them into DOM memory but this does not always happen when changing between routes with the same base but a different id for example, as angular will try to save the component in memory for performance reasons
+    protected ngOnInit() { //ngOnInit runs after full process of: components are destroyed and taken out of DOM memory and Angular rebuilds new components and inserts them into DOM memory but this does not always happen when changing between routes with the same base but a different id for example, as angular will try to save the component in memory for performance reasons
         this.router.events.pipe(
             filter(event => event instanceof NavigationEnd)
         ).subscribe((event: NavigationEnd) => {
@@ -110,12 +111,35 @@ export class Searchbar{
         });
     }
 
-    checkRoutePattern(child: ActivatedRouteSnapshot, targetPattern: string): boolean{
+    protected checkRoutePattern(child: ActivatedRouteSnapshot, targetPattern: string): boolean{
         if(child.routeConfig?.path === targetPattern){
             return true
         }
         else{
             return child.children.some(childRoot => this.checkRoutePattern(childRoot, targetPattern)) //with .some recurive call, if recursion returns true, returns true to base call, else returns false
+        }
+    }
+
+    protected async onPfpClick(){
+        try{
+            const token = localStorage.getItem("token")
+            if(token == null){
+                throw new Error("no token")
+            }
+            const claims = decodeJwt(token);
+            const header = decodeProtectedHeader(token);
+            console.log("signing in")
+            console.log("claims: ", claims)
+            console.log("header: ", header)
+            if(claims["isGuest"]){
+                this.router.navigate([`user/signIn`])
+            }
+            else{
+                this.router.navigate([`user/1}`])
+            }
+        }
+        catch(e){
+
         }
     }
 }

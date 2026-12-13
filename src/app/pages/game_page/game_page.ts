@@ -7,20 +7,19 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Gamewidget } from "../../components/game_widget/game_widget";
 import { Score } from "../../components/score/score";
 import { Searchables } from "../../injectables/globals_injectable";
+import { ListAddable } from "../../components/list_addable/list_addable";
 @Component({
     //imports: [Gamewidget], TODO: use gamewidget for ports and other categories where singular game ids/arrays of game ids are given
-    imports: [Score],
+    imports: [Score, ListAddable],
     selector: 'GamePage',
     template: `
         @if(gameData(); as data){
             <div>
                 <div id = "firstRow">
                     <div id = "firstRowContainer">
-                    <p id = "name">{{ data.name }}</p>
+                        <p id = "name">{{ data.name }}</p>
                         <div id = "firstRowContainerInner">
-                            <div>
-                                <img id = "coverImg" [src] = "this.cover" >
-                            </div>
+                            <ListAddable [darkLevel] = "'med'" [img] = "this.cover"></ListAddable>
                             <div id = "scoreDivCont">
                                 <div class = "scoreDiv" id = sd-api>
                                     <Score [score] = "data.total_rating" [rating_count] = "data.total_rating_count" [places] = 2></Score>
@@ -118,11 +117,13 @@ export class GamePage implements OnInit{
     async getGameData(){
         let result: GameData | undefined = undefined
         try{
+            //console.log("token: ", localStorage.getItem("token"))
             let resp = await fetch(`${this.globalsInjectable.serverBase}/igdbController/searchGameById?id=${this.gameId}`, {
                 method: 'GET',
                 mode: "cors",
                 headers: {
                     'Accept': 'application/json',
+                    "Authorization": "Bearer " + localStorage.getItem("token")
                 }
             })
             let respJson = await resp.json()

@@ -66,6 +66,7 @@ export class Searchresults implements OnChanges{
                         mode: "cors",
                         headers: {
                             'Accept': 'application/json',
+                            'Authorization': 'Bearer ' + localStorage.getItem('token')
                         }
                     })
                     let respJson = await resp.json()

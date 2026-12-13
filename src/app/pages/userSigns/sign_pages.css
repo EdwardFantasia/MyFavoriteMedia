@@ -1,0 +1,7 @@
+p a.clickable{
+    color: #2196F3;
+}
+
+p a.clickable:hover{
+    text-decoration: underline;
+}

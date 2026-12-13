@@ -16,13 +16,18 @@ export class GlobalsInjectable{
     public pfpLink = this._pfpLink.asReadonly()
     readonly searchablesList: string[] = ['game', 'film', 'music', 'user', "playlists"]
     readonly serverBase: string = config.serverBase
-
+    //private _userId = signal(NaN)
+    //public userId = this._userId.asReadonly()
     constructor(){
     }
 
     public setUserProfile(link: string){
       this._pfpLink.set(link);
     }
+
+    /*public setUserId(id: number){
+      this._userId.set(id)
+    }*/
 
     private async musicBrainzTestReq(){
     let resp = await fetch("https://musicbrainz.org", {

@@ -1,0 +1,22 @@
+#addableContainer{
+    display: inline-block; /*changes div size to fit the image*/
+    position: relative;
+    max-width: 100%;
+}
+
+#addableContainer img{
+    display: block; /*removes bottom gap*/
+    max-width: 100%;
+    height: auto; /*keeps image AR*/
+}
+
+#addableContainer p{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}

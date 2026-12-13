@@ -5,13 +5,13 @@ class ShowScroll {
     @HostBinding('class.hover') hovered = false
     @HostListener('mouseenter', ['$event'])
     onEnter(e: MouseEvent) {
-        console.log('mouse entered')
+        console.log('scrollable: mouse entered')
         this.hovered = true
     }
 
     @HostListener('mouseleave', ['$event'])
     onLeave(e: MouseEvent) {
-        console.log('mouse left')
+        console.log('scrollable: mouse left')
         this.hovered = false
     }
 }

@@ -1,4 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
+*{
+    filter: brightness(1);
+    transition: filter 175ms ease-in-out;
+}
+
 .clickable{
     cursor: pointer;
 }
@@ -6,6 +11,7 @@
 .scrollable{
     display: flex;
     box-sizing: border-box;
+    scrollbar-color: #888888 transparent;
 }
 
 .scrollable.horizontal{
@@ -52,4 +58,19 @@
 
 .scrollable.vertical.hover{
     overflow-y: auto;
+}
+
+.darken.low{
+    filter: brightness(.8);
+    transition: filter 175ms ease-in-out;
+}
+
+.darken.med{
+    filter: brightness(.6);
+    transition: filter 175ms ease-in-out;
+}
+
+.darken.highs{
+    filter: brightness(.3);
+    transition: filter 175ms ease-in-out;
 }

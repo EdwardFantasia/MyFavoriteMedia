@@ -9,7 +9,7 @@ import { Searchables } from "../../injectables/globals_injectable";
                 <p id = "scoreText">{{score()?.toFixed(places())}}</p>
                 <svg>
                     <circle cx = "80" cy = "80" r = "70" />
-                    <circle [style.stroke] = "strokeColor()" [style.stroke-dashoffset] = "strokeDashOffset()" [style.stroke-dasharray] = "strokeDashVal" cx = "80" cy = "80" r = "70" />
+                    <circle [style.stroke-width] = "29" [style.stroke] = "strokeColor()" [style.stroke-dashoffset] = "strokeDashOffset()" [style.stroke-dasharray] = "strokeDashVal" cx = "80" cy = "80" r = "70" />
                 </svg>
             </div>
         </div>
